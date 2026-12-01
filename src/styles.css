@@ -1,0 +1,286 @@
+/*
+ * Tailwind v4: la configuración vive aquí, sin tailwind.config.js ni PostCSS.
+ * Los colores están en oklch y se exponen como clases (bg-accent, text-glow, ...)
+ * a través del bloque @theme inline.
+ */
+@import "tailwindcss";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-warm: var(--accent-warm);
+  --color-glow: var(--glow);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-border: var(--border);
+
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.13 0.005 285);
+  --foreground: oklch(0.94 0.005 285);
+  --muted-foreground: oklch(0.65 0.015 285);
+  --accent: oklch(0.63 0.2 0);
+  --accent-foreground: oklch(0.98 0 0);
+  --accent-warm: oklch(0.78 0.17 60);
+  --glow: oklch(0.71 0.09 205);
+  --panel: oklch(0.18 0.006 285);
+  --elevated: oklch(0.22 0.008 285);
+  --line: oklch(0.29 0.01 285);
+  --border: var(--line);
+  --gradient-accent: linear-gradient(90deg, var(--accent), var(--glow));
+  --gradient-ring: conic-gradient(
+    from 200deg,
+    oklch(0.88 0.17 95),
+    var(--accent-warm),
+    var(--accent),
+    oklch(0.88 0.17 95)
+  );
+}
+
+@utility bg-gradient-accent {
+  background: var(--gradient-accent);
+}
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+@utility glass {
+  background: color-mix(in oklab, var(--elevated) 70%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+}
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+@utility dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--glow);
+  box-shadow: 0 0 10px var(--glow);
+}
+@utility btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.7rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -8px color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+}
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1.4rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+  &:hover {
+    border-color: var(--glow);
+  }
+}
+@utility card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--elevated), var(--panel));
+  padding: 1.5rem;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+  &:hover {
+    border-color: color-mix(in oklab, var(--glow) 50%, var(--line));
+  }
+}
+@utility ring-gradient {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 6px;
+    background: var(--gradient-ring);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+  }
+}
+@utility horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 70%;
+  height: 60vh;
+  border-radius: 50%;
+  border-top: 1px solid color-mix(in oklab, var(--glow) 60%, transparent);
+  box-shadow: 0 -30px 80px -20px color-mix(in oklab, var(--glow) 35%, transparent);
+  background: radial-gradient(
+    ellipse at top,
+    color-mix(in oklab, var(--glow) 12%, transparent),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+@utility grain {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 4%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+}
+@utility glitch {
+  position: relative;
+  &::before,
+  &::after {
+    content: attr(data-t);
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  &::before {
+    color: var(--accent);
+    clip-path: inset(0 0 58% 0);
+    animation: g1 7s infinite steps(1);
+  }
+  &::after {
+    color: var(--glow);
+    clip-path: inset(58% 0 0 0);
+    animation: g2 7s infinite steps(1);
+  }
+}
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-wave {
+  animation: wave 2.4s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes g1 {
+  0%,
+  93%,
+  100% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0.9;
+    transform: translate(3px, 0);
+  }
+  97% {
+    opacity: 0.9;
+    transform: translate(-2px, 0);
+  }
+}
+@keyframes g2 {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0.9;
+    transform: translate(-3px, 0);
+  }
+  98% {
+    opacity: 0.9;
+    transform: translate(2px, 0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-a,
+.orbit-b,
+.orbit-c {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.orbit-a {
+  animation: spin-slow 60s linear infinite;
+}
+.orbit-b {
+  animation: spin-slow 80s linear infinite reverse;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
